@@ -70,6 +70,13 @@ Maxima sessions persist across requests in both modes. Each request, or each MCP
 aximar-mcp --http --stateless --preload none --address 0.0.0.0 --port 8081 --token "$AXIMAR_TOKEN"
 ```
 
+The token is the only thing between a client and Maxima, and Maxima can run any program as the server's user: the dangerous-function check blocks the calls it can see, but `:lisp` lines and functions passed by name get past it (see `docs/security.md`). So on anything but loopback:
+
+- Give the token only to clients you would let run programs on the server, and to clients that may see each other's state, since they share Maxima sessions.
+- Serve it behind TLS (a reverse proxy or the platform's front), since the server speaks plain HTTP and sends the token in every request.
+- Run Maxima in a container with `AXIMAR_BACKEND=docker`, which has no network and a memory limit.
+- The server prints its token when it starts, and `--token` is on its command line, where other users of the machine can read it with `ps`. Run it where no one else lists its processes, such as a container of its own, and keep its output out of shared logs.
+
 ### Connected mode (embedded in Tauri app)
 
 When the Aximar desktop app is running, it can host an MCP streamable HTTP server that shares the GUI's Maxima session and notebook state, so MCP-triggered changes appear live in the app.
@@ -165,6 +172,10 @@ The check matches names in the cell text, so it warns about notebooks that use t
 `aximar-mcp run <notebook>` does not apply the check: running the command is the decision to run the notebook, so every cell runs. `run --allow-dangerous` is still accepted, with a warning that it is no longer needed.
 
 In `run_all_cells`, a blocked cell stops the run with status `needs_trust`.
+
+## Server instructions
+
+Both servers send `instructions` when a client connects (`crates/aximar-mcp/src/instructions.rs`). Some clients, Claude Code among them, defer loading a server's tools and show the model only these instructions until it searches for a tool. So the instructions lead with when to use Maxima: for exact symbolic or numeric work, before answering, and to check a result worked out by hand. They also cover presenting results, simplifying (cheap routines first, then the fullsimp package when `file_search("fullsimp")` finds it, then a numeric check) and the comma and `float()` pitfalls. How to use each tool, such as notebook cell conventions and plotting, lives in the tool's own description. The `evaluate_expression` description opens with the kinds of computation it does, so that a client's tool search for "integral" or "solve" finds it.
 
 ## Available tools (30)
 

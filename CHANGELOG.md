@@ -7,6 +7,45 @@ see the `v*` releases on GitHub.
 
 ## [Unreleased]
 
+### aximar-mcp
+
+- **The server instructions say when to use Maxima.** They now open by
+  telling the model to compute exact symbolic and numeric results in Maxima
+  before answering, and to check results it worked out by hand. They add
+  guidance on presenting results, such as preferring Ci over
+  `gamma_incomplete` once Maxima confirms the two agree. For simplifying
+  and testing equality they give a ladder: cheap routines first, such as
+  `ratsimp(exponentialize(d))` for trig identities that `trigsimp` leaves
+  unsolved, then the fullsimp package when `file_search` finds it, then a
+  numeric check reported as numeric. Notebook mechanics moved into
+  the tool descriptions, so the notebook server's instructions are about half as long.
+  `evaluate_expression`'s description opens with the kinds of computation
+  it does, so a client's tool search for "integral" finds it.
+
+### aximar-core
+
+- **A file beside a notebook can't load in place of a package.** Maxima
+  starts in the notebook's folder and looks there first for any file it
+  loads, so a notebook shipped with a file named `stringproc` ran it when
+  session setup loaded stringproc, before any cell ran, and a file named
+  `distrib` ran when a cell loaded distrib, without the dangerous-function
+  check seeing anything. A guard sent when each Maxima process starts
+  leaves the working folder out of the search for a bare name and for
+  the files a package loads for itself. `load("helpers.mac")` still loads
+  the file beside the notebook.
+- **The dangerous-function check reads the text that runs.** It read a
+  cell before Unicode translation, which drops invisible characters and
+  maps full-width letters, so `sys` + zero-width space + `tem("id")` and
+  `ｓｙｓｔｅｍ("id")` passed the check and ran as `system("id")`.
+  Translation now comes first, then the quoting of package loads, and the
+  check reads the result.
+- **Bundled ax-plots re-synced to 0.3.4.** `implicit` curves are traced
+  by ax-plots and drawn as a line, where Plotly drew them as a contour of
+  the grid: they stay smooth near poles and through turns tighter than a
+  grid cell, a pole no longer draws a line down the plot, and the curve
+  takes `line_width`, `dash` and the colour cycle like `explicit`. See the
+  [ax-plots changelog](https://github.com/cmsd2/ax-plots/blob/master/CHANGELOG.md).
+
 ## [0.9.0] — 2026-12-10
 
 ### aximar-mcp

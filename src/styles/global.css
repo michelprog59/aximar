@@ -600,6 +600,34 @@
   align-self: center;
 }
 
+/* The Markdown format bar, under the toolbar: the toolbar's shade, with
+   16px icons in its buttons.  Beside the menu bar it takes the command
+   bar's colour, as the toolbar there does. */
+.format-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  padding: var(--space-1) var(--space-4);
+  background: var(--chrome-bg);
+  border-bottom: 1px solid var(--chrome-border);
+  flex-shrink: 0;
+}
+
+.command-bar + .format-bar {
+  padding-inline: var(--space-2);
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+.format-bar .toolbar-separator {
+  margin: 0 var(--space-1);
+}
+
+.format-bar .toolbar-icon svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
 .theme-btn {
   padding: 6px 10px;
   background: transparent;
@@ -900,6 +928,39 @@
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   color: var(--text-secondary);
+}
+
+/* A link's address in a Markdown cell, under the link (MarkdownLink.tsx) */
+.link-popover {
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(480px, 90vw);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+}
+
+.link-popover-address {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.link-popover-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.link-popover-actions {
+  display: flex;
+  gap: var(--space-2);
 }
 
 .context-menu-separator {
@@ -3743,6 +3804,7 @@
   /* Hide non-content UI */
   .tab-bar,
   .toolbar,
+  .format-bar,
   .find-bar,
   .variable-panel,
   .log-panel,

@@ -12,6 +12,17 @@ import { afterRun, gapBeside, goTo } from "../lib/cell-caret";
 import { useFindStore } from "../store/findStore";
 import { nbDeleteCell } from "../lib/notebook-commands";
 import { IconCheck, IconPencil, IconX } from "./ui/icons";
+// Format bar: the textarea being edited, and the editor keys of the format commands
+import { useMarkdownEditStore } from "../store/markdownEditStore";
+import { COMMANDS } from "../commands/registry";
+import { currentPlatform, matches } from "../commands/shortcut";
+import { useRunCommand } from "../commands/useCommands";
+import { continueList } from "../lib/markdown-format";
+import { editTextarea } from "../lib/markdown-edit";
+import { MarkdownLink } from "./MarkdownLink";
+
+/** Links show their address and open outside the window (MarkdownLink.tsx) */
+const MARKDOWN_COMPONENTS = { a: MarkdownLink };
 
 interface MarkdownCellProps {
   cell: CellType;
@@ -27,6 +38,7 @@ export function MarkdownCell({ cell, selectBracket }: MarkdownCellProps) {
   const cells = useActiveTab().cells;
   const cellCount = cells.length;
   const hasFindMatch = useFindStore((s) => s.matches.some((m) => m.cellId === cell.id));
+  const runCommand = useRunCommand();
 
   // A cursor move into this cell (a new cell, an arrow key from a gap)
   // opens it for editing with the cursor there
@@ -53,6 +65,14 @@ export function MarkdownCell({ cell, selectBracket }: MarkdownCellProps) {
       ta.style.height = ta.scrollHeight + "px";
     }
   }, [editing]);
+
+  // Format bar: while this cell is being edited, the format commands act on its textarea
+  useEffect(() => {
+    if (!editing || !textareaRef.current) return;
+    const store = useMarkdownEditStore.getState();
+    store.begin(cell.id, textareaRef.current);
+    return () => store.end(cell.id);
+  }, [editing, cell.id]);
 
   const handleBlur = useCallback(() => {
     setEditing(false);
@@ -94,13 +114,30 @@ export function MarkdownCell({ cell, selectBracket }: MarkdownCellProps) {
           setEditing(false);
           useNotebookStore.getState().setInsertionPoint(point);
         }
+      } else if (e.key === "Enter" && plain && !e.nativeEvent.isComposing) {
+        // In a list, the next item, or the end of the list on an empty one
+        const edit = continueList(ta.value, ta.selectionStart, ta.selectionEnd);
+        if (edit) {
+          e.preventDefault();
+          editTextarea(ta, edit);
+        }
       } else if (e.key === "Enter" && e.shiftKey) {
         e.preventDefault();
         setEditing(false);
         requestAnimationFrame(focusNextCell);
+      } else if (e.metaKey || e.ctrlKey) {
+        // Format bar: the keys of the format commands (Mod+B, Mod+I), handled here
+        // because a menu shortcut would take them from every text field
+        const format = COMMANDS.find(
+          (c) => c.id.startsWith("format.") && c.editorShortcut && matches(c.editorShortcut, e.nativeEvent, currentPlatform())
+        );
+        if (format) {
+          e.preventDefault();
+          void runCommand(format.id);
+        }
       }
     },
-    [focusNextCell, cell.id]
+    [focusNextCell, cell.id, runCommand]
   );
 
   return (
@@ -127,7 +164,11 @@ export function MarkdownCell({ cell, selectBracket }: MarkdownCellProps) {
           onDoubleClick={() => setEditing(true)}
         >
           {cell.input.trim() ? (
-            <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath, remarkDisplayMath]} rehypePlugins={[rehypeKatex]}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm, remarkMath, remarkDisplayMath]}
+              rehypePlugins={[rehypeKatex]}
+              components={MARKDOWN_COMPONENTS}
+            >
               {cell.input}
             </ReactMarkdown>
           ) : (

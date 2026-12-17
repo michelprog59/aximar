@@ -179,6 +179,17 @@ msgstr ""
 msgid "Active hint"
 msgstr ""
 
+#. Under the address of a link in a Markdown cell that has no scheme, such as example.com/page, so it can't open. https:// stays as it is
+#. screen: cells--link-without-scheme
+#: src/components/MarkdownLink.tsx
+msgid "Add https:// to the start of this address to open it."
+msgstr ""
+
+#. The Copy address button under a link's address, after it copied the address to the clipboard. max-length:24
+#: src/components/MarkdownLink.tsx
+msgid "Address copied"
+msgstr ""
+
 #. Settings, AI assistants section: the heading that shows the MCP server's address and token when opened
 #. screen: dialogs--settings-ai-assistants
 #: src/components/settings/AiAssistantsSection.tsx
@@ -294,6 +305,11 @@ msgstr ""
 msgid "Aximar opens .macnb and .ipynb notebooks."
 msgstr ""
 
+#. Under the address of a link in a Markdown cell with another scheme, such as file:///notes.txt, which Aximar won't open. https://, http:// and mailto: stay as they are
+#: src/components/MarkdownLink.tsx
+msgid "Aximar opens only addresses that start with https://, http:// or mailto:."
+msgstr ""
+
 #. Docs panel: tooltip of the arrow button that goes back to the previous page
 #. screen: docs-panel--no-pack-yet
 #. screen: docs-panel--not-in-the-help-language
@@ -313,6 +329,11 @@ msgstr ""
 msgid "Backend"
 msgstr ""
 
+#. Format bar button: makes the selected text bold in a Markdown cell, or starts bold text at the cursor. max-length:24
+#: src/commands/registry.ts
+msgid "Bold"
+msgstr ""
+
 #. Settings: label of the bottom print margin field
 #. screen: dialogs--settings-printing
 #: src/components/settings/PrintingSection.tsx
@@ -328,6 +349,11 @@ msgstr ""
 #. Command palette: placeholder of the search box while it lists Maxima packages; Backspace is the key
 #: src/components/CommandPalette.tsx
 msgid "Browse packages... (Backspace to go back)"
+msgstr ""
+
+#. Format bar button: makes the selected lines a bulleted list in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Bulleted List"
 msgstr ""
 
 #. Toolbar: session status while Maxima runs a cell. max-length:12
@@ -500,11 +526,12 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+#. Format bar button: marks the selected text as code in a Markdown cell. max-length:24
 #. Item in the menu of the + between cells: inserts a Maxima code cell. max-length:16
 #. screen: editor--insert-menu
 #. screen: outputs--next-steps-menu
 #. screen: outputs--suggestions-off
-#: src/components/CellGap.tsx
+#: src/commands/registry.ts src/components/CellGap.tsx
 msgid "Code"
 msgstr ""
 
@@ -627,6 +654,13 @@ msgstr ""
 #: src/components/docs/DocsLanguageNotes.tsx
 #: src/components/settings/AiAssistantsSection.tsx
 msgid "Copy"
+msgstr ""
+
+#. Button under the address of a link in a Markdown cell: copies the address to the clipboard. max-length:24
+#. screen: cells--link-address
+#. screen: cells--link-without-scheme
+#: src/components/MarkdownLink.tsx
+msgid "Copy address"
 msgstr ""
 
 #. Tooltip of the TeX button above a result: copies the result's LaTeX to the clipboard
@@ -832,6 +866,8 @@ msgstr ""
 
 #. Tooltip of the pencil button on a markdown cell: opens its text for editing
 #. screen: cells--bracket-selection
+#. screen: cells--link-address
+#. screen: cells--link-without-scheme
 #. screen: cells--notebook
 #. screen: cells--selection
 #. screen: editor--find-and-replace
@@ -913,13 +949,13 @@ msgstr ""
 msgid "Export as LaTeX..."
 msgstr ""
 
-#. Button in the plot viewer window: saves the chart as a PNG image. max-length:14
+#. Button in the plot viewer window: saves the chart as a PNG image. max-length:24
 #. screen: outputs--plot-viewer-tab
 #: src/components/PlotViewer.tsx
 msgid "Export PNG"
 msgstr ""
 
-#. Button in the plot viewer window: saves the chart as an SVG image. max-length:14
+#. Button in the plot viewer window: saves the chart as an SVG image. max-length:24
 #. screen: outputs--plot-viewer-tab
 #: src/components/PlotViewer.tsx
 msgid "Export SVG"
@@ -983,6 +1019,11 @@ msgstr ""
 #. screen: ui-fields--rows
 #: src/components/settings/NotebookSection.tsx
 msgid "Font size"
+msgstr ""
+
+#. Format bar button: marks the selected text as a LaTeX formula, between dollar signs, in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Formula"
 msgstr ""
 
 #. Docs panel: tooltip of the arrow button that goes forward to the next page
@@ -1087,6 +1128,21 @@ msgstr ""
 #. screen: dialogs--settings-ai-assistants
 #: src/components/settings/AiAssistantsSection.tsx
 msgid "Generate new token (restarts MCP server)"
+msgstr ""
+
+#. Format bar button: makes the line a top-level heading in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Heading 1"
+msgstr ""
+
+#. Format bar button: makes the line a second-level heading in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Heading 2"
+msgstr ""
+
+#. Format bar button: makes the line a third-level heading in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Heading 3"
 msgstr ""
 
 #. Menu bar: the Help menu. max-length:12
@@ -1249,6 +1305,8 @@ msgstr ""
 
 #. Tooltip of the + in the margin between two cells: opens a menu of cell types to insert there
 #. screen: cells--bracket-selection
+#. screen: cells--link-address
+#. screen: cells--link-without-scheme
 #. screen: cells--notebook
 #. screen: cells--print-and-tex
 #. screen: cells--selection
@@ -1342,6 +1400,11 @@ msgstr ""
 msgid "Interrupt"
 msgstr ""
 
+#. Format bar button: makes the selected text italic in a Markdown cell, or starts italic text at the cursor. max-length:24
+#: src/commands/registry.ts
+msgid "Italic"
+msgstr ""
+
 #. File type in the Open and Save dialogs, for .ipynb files
 #: src/lib/notebooks-client.ts
 msgid "Jupyter Notebook"
@@ -1419,6 +1482,14 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
+#. Format bar button: turns the selected text into a Markdown link, with the address selected to type over. max-length:24
+#. Screen reader name of the box that shows a link's address in a Markdown cell. max-length:24
+#. screen: cells--link-address
+#. screen: cells--link-without-scheme
+#: src/commands/registry.ts src/components/MarkdownLink.tsx
+msgid "Link"
+msgstr ""
+
 #. Settings, AI assistants section: the MCP server's status. address is its address and port, such as 127.0.0.1:19542
 #. screen: dialogs--settings-ai-assistants
 #: src/components/settings/AiAssistantsSection.tsx
@@ -1475,6 +1546,11 @@ msgstr ""
 #. screen: dialogs--settings-notebook
 #: src/components/settings/NotebookSection.tsx
 msgid "Markdown font"
+msgstr ""
+
+#. Screen reader name of the row of formatting buttons for Markdown cells. max-length:30
+#: src/components/FormatBar.tsx
+msgid "Markdown formatting"
 msgstr ""
 
 #. Settings: the label of the buttons that choose how far text cells are indented
@@ -1740,6 +1816,8 @@ msgid "Next Tab"
 msgstr ""
 
 #. Settings: theme button for a second dark theme, tinted violet with pastel colours. A word for night or the night sky
+#. screen: dialogs--settings
+#. screen: ui-segmentedcontrol--options
 #: src/components/settings/GeneralSection.tsx
 msgid "Night"
 msgstr ""
@@ -1814,6 +1892,11 @@ msgstr ""
 msgid "Notebook"
 msgstr ""
 
+#. Format bar button: makes the selected lines a numbered list in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Numbered List"
+msgstr ""
+
 #. Settings, Maxima section: under the found Maxima, where Aximar found it. PATH is the list of folders the system searches for programs
 #: src/components/settings/MaximaSection.tsx
 msgid "On PATH."
@@ -1823,6 +1906,17 @@ msgstr ""
 #. screen: panels--log-app
 #: src/components/LogPanel.tsx
 msgid "Open {name} settings"
+msgstr ""
+
+#. Button under the address of a web link in a Markdown cell: opens it in the system's web browser. max-length:24
+#. screen: cells--link-address
+#: src/components/MarkdownLink.tsx
+msgid "Open in browser"
+msgstr ""
+
+#. Button under the address of an email link in a Markdown cell: writes to it in the system's mail app. max-length:24
+#: src/components/MarkdownLink.tsx
+msgid "Open in mail app"
 msgstr ""
 
 #. Maxima Not Found dialog: the button that opens the Maxima section of Settings
@@ -1969,6 +2063,11 @@ msgstr ""
 #. Application menu (macOS): quits Aximar. max-length:30
 #: src/commands/menu-model.ts
 msgid "Quit Aximar"
+msgstr ""
+
+#. Format bar button: makes the selected lines a block quote in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Quote"
 msgstr ""
 
 #. Label left of a raw cell from a Jupyter file, in the place of In for a code cell. max-length:6
@@ -2175,7 +2274,7 @@ msgstr ""
 msgid "Save As..."
 msgstr ""
 
-#. Button in the plot viewer window: saves the chart's Plotly data as a JSON file. max-length:14
+#. Button in the plot viewer window: saves the chart's Plotly data as a JSON file. max-length:24
 #. screen: outputs--plot-viewer-tab
 #: src/components/PlotViewer.tsx
 msgid "Save JSON"
@@ -2239,6 +2338,8 @@ msgstr ""
 
 #. Tooltip of the place that selects a cell: the bracket right of it in bracket style, the margin with its In and Out labels in card style. Shift+click selects every cell up to it; Cmd+click adds it to the selection
 #. screen: cells--bracket-selection
+#. screen: cells--link-address
+#. screen: cells--link-without-scheme
 #. screen: cells--notebook
 #. screen: cells--print-and-tex
 #. screen: cells--selection
@@ -2421,6 +2522,11 @@ msgstr ""
 msgid "Stopped"
 msgstr ""
 
+#. Format bar button: strikes through the selected text in a Markdown cell. max-length:24
+#: src/commands/registry.ts
+msgid "Strikethrough"
+msgstr ""
+
 #. Settings: the label of the checkbox that shows suggested next steps for a result (such as Integrate or Plot) in the + menu between cells
 #. screen: dialogs--settings-notebook
 #: src/components/settings/NotebookSection.tsx
@@ -2428,6 +2534,7 @@ msgid "Suggested next steps"
 msgstr ""
 
 #. Settings, Notebook section: hint under Tabs kept ready. MB is megabytes
+#. screen: dialogs--settings-notebook
 #: src/components/settings/NotebookSection.tsx
 msgid "Switching to one of your most recently used tabs shows it at once; other tabs draw their cells and charts again. Each tab kept uses memory, tens of MB for one full of charts."
 msgstr ""
@@ -2439,6 +2546,7 @@ msgid "Symbols"
 msgstr ""
 
 #. Settings: the label of the menu that chooses how many recently used notebook tabs stay drawn, so switching back to one is instant
+#. screen: dialogs--settings-notebook
 #: src/components/settings/NotebookSection.tsx
 msgid "Tabs kept ready"
 msgstr ""
@@ -2529,6 +2637,11 @@ msgstr ""
 #. screen: docs-panel--not-in-the-help-language
 #: src/components/docs/DocsLanguageNotes.tsx
 msgid "This function isn't documented in {helpName}. Its documentation is in {english}."
+msgstr ""
+
+#. Shown in place of the address when a link in a Markdown cell has none, or one Aximar removed as unsafe
+#: src/components/MarkdownLink.tsx
+msgid "This link has no address."
 msgstr ""
 
 #. Trust banner above the notebook, shown when an untrusted notebook tries to run a cell that calls functions such as system or batch. functions is a comma-separated list of those Maxima function names
