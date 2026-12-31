@@ -189,12 +189,12 @@ msgstr "Aide interactive"
 #. screen: cells--link-without-scheme
 #: src/components/MarkdownLink.tsx
 msgid "Add https:// to the start of this address to open it."
-msgstr ""
+msgstr "Ajouter https:// au début de cette adresse afin de l'ouvrir."
 
 #. The Copy address button under a link's address, after it copied the address to the clipboard. max-length:24
 #: src/components/MarkdownLink.tsx
 msgid "Address copied"
-msgstr ""
+msgstr "Adresse copiée"
 
 #. Settings, AI assistants section: the heading that shows the MCP server's address and token when opened
 #. screen: dialogs--settings-ai-assistants
@@ -314,7 +314,7 @@ msgstr "Aximar ouvre les notebooks .macnb et .ipynb."
 #. Under the address of a link in a Markdown cell with another scheme, such as file:///notes.txt, which Aximar won't open. https://, http:// and mailto: stay as they are
 #: src/components/MarkdownLink.tsx
 msgid "Aximar opens only addresses that start with https://, http:// or mailto:."
-msgstr ""
+msgstr "Aximar ouvre seulement les adresses qui commencent par https://, http:// ou mailto:."
 
 #. Docs panel: tooltip of the arrow button that goes back to the previous page
 #. screen: docs-panel--no-pack-yet
@@ -666,10 +666,8 @@ msgstr "Copier"
 #. screen: cells--link-address
 #. screen: cells--link-without-scheme
 #: src/components/MarkdownLink.tsx
-#, fuzzy
-#| msgid "MCP listen address"
 msgid "Copy address"
-msgstr "Adresse d'écoute MCP"
+msgstr "Copier l'adresse"
 
 #. Tooltip of the TeX button above a result: copies the result's LaTeX to the clipboard
 #. screen: cells--bracket-selection
@@ -1929,12 +1927,12 @@ msgstr "Ouvrir les paramètres de {name}"
 #. screen: cells--link-address
 #: src/components/MarkdownLink.tsx
 msgid "Open in browser"
-msgstr ""
+msgstr "Ouvrir dans navigateur"
 
 #. Button under the address of an email link in a Markdown cell: writes to it in the system's mail app. max-length:24
 #: src/components/MarkdownLink.tsx
 msgid "Open in mail app"
-msgstr ""
+msgstr "Ouvrir logiciel de mail"
 
 #. Maxima Not Found dialog: the button that opens the Maxima section of Settings
 #: src/hooks/useMaxima.ts
@@ -2658,10 +2656,8 @@ msgstr "Cette fonction n'est pas documentée en {helpName}. Sa documentation est
 
 #. Shown in place of the address when a link in a Markdown cell has none, or one Aximar removed as unsafe
 #: src/components/MarkdownLink.tsx
-#, fuzzy
-#| msgid "Listening on {address}."
 msgid "This link has no address."
-msgstr "Écoute sur {address}."
+msgstr "Ce lien n'a pas d'adresse."
 
 #. Trust banner above the notebook, shown when an untrusted notebook tries to run a cell that calls functions such as system or batch. functions is a comma-separated list of those Maxima function names
 #. screen: cells--trust-banner-shown
